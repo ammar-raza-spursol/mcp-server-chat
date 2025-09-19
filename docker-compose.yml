@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  mcp-chat-api:
+    build: .
+    container_name: mcp-chat-api
+    ports:
+      - "8080:8080"
+    environment:
+      - CONFLUENCE_URL=${CONFLUENCE_URL}
+      - CONFLUENCE_USERNAME=${CONFLUENCE_USERNAME}
+      - CONFLUENCE_API_TOKEN=${CONFLUENCE_API_TOKEN}
+      - JIRA_URL=${JIRA_URL}
+      - JIRA_USERNAME=${JIRA_USERNAME}
+      - JIRA_API_TOKEN=${JIRA_API_TOKEN}
+      - OPENAPI_MCP_HEADERS=${OPENAPI_MCP_HEADERS}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
