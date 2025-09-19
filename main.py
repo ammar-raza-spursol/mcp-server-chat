@@ -92,7 +92,8 @@ async def chat_endpoint(chat_input: ChatInput):
 
         return ChatOutput(response=ai_response_message)
     except Exception as ex:
-        print(ex)
+        print(f"Error: {ex}")
+        return ChatOutput(response=f"Sorry, I encountered an error: {str(ex)}")
 
 if __name__ == "__main__":
     import uvicorn
